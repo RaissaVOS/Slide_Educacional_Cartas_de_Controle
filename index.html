@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartas de Controle Multivariado</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".slide");
+
+    function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove("active"));
+        slides[index].classList.add("active");
+        updateCounter();
+    }
+
+    function nextSlide() {
+        if (currentSlide < slides.length - 1) {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlide > 0) {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+    }
+
+    function updateCounter() {
+        const counter = document.getElementById("slideNumber");
+        if (counter) {
+            counter.innerText = `Slide ${currentSlide + 1} de ${slides.length}`;
+        }
+    }
+
+    // Deixa as funções visíveis para os botões
+    window.nextSlide = nextSlide;
+    window.prevSlide = prevSlide;
+
+    // Teclado
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") nextSlide();
+        if (e.key === "ArrowLeft") prevSlide();
+    });
+
+    updateCounter();
+});
+</script>
+
+
+
+
+<body>
+    <div class="navigation">
+    <button onclick="prevSlide()">◀ Anterior</button>
+    <span id="slideNumber"></span>
+    <button onclick="nextSlide()">Próximo ▶</button>
+</div>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: Título -->
+        <section class="slide active" id="slide1">
+            <h1>Diagnósticos Laboratoriais</h1>
+            <h2>Cartas de Controle Multivariado</h2>
+            <div class="subtitle">
+                <p>Monitorando múltiplas variáveis simultaneamente</p>
+                <p class="small-text">Do controle univariado ao poder do multivariado</p>
+            </div>
+            <div class="icons">
+                <span>📊</span>
+                <span>🎯</span>
+                <span>📈</span>
+            </div>
+        </section>
+
+        <!-- Slide 2: O Problema Univariado -->
+        <section class="slide" id="slide2">
+            <h2>O Problema: Controle Univariado é Limitado</h2>
+            <div class="content-grid">
+                <div class="text-content">
+                    <p class="intro-text">Cartas de controle tradicionais (Shewhart) monitoram <strong>uma variável por vez</strong>. Mas e quando temos múltiplas variáveis correlacionadas?</p>
+                    
+                    <div class="example-box">
+                        <h3>🧪 Problema Clássico em Laboratório:</h3>
+                        <p><strong>Análise de água:</strong></p>
+                        <ul>
+                            <li>pH</li>
+                            <li>Condutividade</li>
+                            <li>Turbidez</li>
+                            <li>Temperatura</li>
+                            <li>Oxigênio dissolvido</li>
+                        </ul>
+                        <p class="problem-statement">❌ <strong>Problema:</strong> Criar 5 cartas separadas é ineficiente e perde correlações!</p>
+                    </div>
+
+                    <div class="warning-box">
+                        <h4>⚠️ Limitações do Univariado:</h4>
+                        <ul>
+                            <li><strong>Muitos gráficos:</strong> Difícil visualizar tudo</li>
+                            <li><strong>Correlações ignoradas:</strong> Variáveis relacionadas não são consideradas juntas</li>
+                            <li><strong>Falsos alarmes:</strong> Aumentam com número de cartas (efeito multiplicativo)</li>
+                            <li><strong>Anomalias ocultas:</strong> Desvio em múltiplas variáveis pequenas pode passar despercebido</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h4>✅ Solução: Controle Multivariado</h4>
+                        <p>Uma única carta que considera <strong>todas as variáveis simultaneamente</strong> e suas correlações!</p>
+                    </div>
+                </div>
+                <div class="visual-content">
+                    <canvas id="univariateChart"></canvas>
+                    <p class="caption">Exemplo: 3 variáveis dentro dos limites individuais, mas fora de controle multivariado</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Principais Cartas Multivariadas -->
+        <section class="slide" id="slide3">
+            <h2>Principais Cartas de Controle Multivariado</h2>
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="card-header">
+                        <div class="card-icon">📊</div>
+                        <h3>Carta T² de Hotelling</h3>
+                    </div>
+                    <div class="chart-description">
+                        <p><strong>O que é:</strong></p>
+                        <p>Extensão multivariada da carta X̄ (média). Mede a distância de Mahalanobis do vetor de médias ao centro do processo.</p>
+                        
+                        <div class="formula-display">
+                            <p><strong>Estatística:</strong></p>
+                            <p class="math-formula">T² = n(X̄ - μ₀)' Σ⁻¹ (X̄ - μ₀)</p>
+                            <p class="formula-explain">Onde: n = tamanho da amostra, Σ = matriz de covariância</p>
+                        </div>
+
+                        <div class="when-use">
+                            <h4>🎯 Quando usar:</h4>
+                            <ul>
+                                <li>Monitorar médias de múltiplas variáveis</li>
+                                <li>Detectar deslocamento do processo</li>
+                                <li>Controle de qualidade de rotina</li>
+                            </ul>
+                        </div>
+
+                        <div class="advantages">
+                            <h4>✅ Vantagens:</h4>
+                            <ul>
+                                <li>Considera correlações entre variáveis</li>
+                                <li>Um único gráfico para múltiplas variáveis</li>
+                                <li>Interpretação relativamente simples</li>
+                            </ul>
+                        </div>
+
+                        <div class="lab-example">
+                            <h4>🔬 Exemplo Laboratorial:</h4>
+                            <p>Monitorar simultaneamente absorvâncias em múltiplos comprimentos de onda em espectrofotometria UV-Vis.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="card-header">
+                        <div class="card-icon">📈</div>
+                        <h3>Carta MEWMA</h3>
+                        <p class="subtitle-card">(Multivariate Exponentially Weighted Moving Average)</p>
+                    </div>
+                    <div class="chart-description">
+                        <p><strong>O que é:</strong></p>
+                        <p>Versão multivariada da EWMA. Dá mais peso a observações recentes, detectando pequenos desvios gradualmente.</p>
+                        
+                        <div class="formula-display">
+                            <p><strong>Estatística:</strong></p>
+                            <p class="math-formula">Z_i = ΛX_i + (I - Λ)Z_{i-1}</p>
+                            <p class="formula-explain">Onde: Λ = matriz de ponderação (0 < λ ≤ 1)</p>
+                        </div>
+
+                        <div class="when-use">
+                            <h4>🎯 Quando usar:</h4>
+                            <ul>
+                                <li>Detectar pequenas mudanças graduais</li>
+                                <li>Processos com deriva lenta</li>
+                                <li>Alta sensibilidade necessária</li>
+                            </ul>
+                        </div>
+
+                        <div class="advantages">
+                            <h4>✅ Vantagens:</h4>
+                            <ul>
+                                <li>Excelente para pequenos desvios</li>
+                                <li>Memória do processo (observações anteriores)</li>
+                                <li>Detecção mais rápida que T²</li>
+                            </ul>
+                        </div>
+
+                        <div class="lab-example">
+                            <h4>🔬 Exemplo Laboratorial:</h4>
+                            <p>Monitorar degradação gradual de colunas cromatográficas (HPLC) através de múltiplos parâmetros: tempo de retenção, pressão, área e assimetria de picos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="card-header">
+                        <div class="card-icon">🎲</div>
+                        <h3>Carta MCUSUM</h3>
+                        <p class="subtitle-card">(Multivariate Cumulative Sum)</p>
+                    </div>
+                    <div class="chart-description">
+                        <p><strong>O que é:</strong></p>
+                        <p>Acumula desvios ao longo do tempo. Muito sensível a mudanças persistentes pequenas.</p>
+                        
+                        <div class="formula-display">
+                            <p><strong>Estatística:</strong></p>
+                            <p class="math-formula">S_i = max[0, S_{i-1} + (X_i - μ₀)' Σ⁻¹(X_i - μ₀) - k]</p>
+                            <p class="formula-explain">Onde: k = valor de referência (slack value)</p>
+                        </div>
+
+                        <div class="when-use">
+                            <h4>🎯 Quando usar:</h4>
+                            <ul>
+                                <li>Mudanças pequenas e persistentes</li>
+                                <li>Detecção de tendências</li>
+                                <li>Processos críticos</li>
+                            </ul>
+                        </div>
+
+                        <div class="advantages">
+                            <h4>✅ Vantagens:</h4>
+                            <ul>
+                                <li>Mais sensível que T² para pequenos desvios</li>
+                                <li>Identifica momento da mudança</li>
+                                <li>Acumula evidências</li>
+                            </ul>
+                        </div>
+
+                        <div class="lab-example">
+                            <h4>🔬 Exemplo Laboratorial:</h4>
+                            <p>Detectar mudanças sutis em bioprocessos (fermentação) monitorando pH, temperatura, O₂ dissolvido e concentração de glicose simultaneamente.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="card-header">
+                        <div class="card-icon">📉</div>
+                        <h3>Carta Generalizada de Variância</h3>
+                    </div>
+                    <div class="chart-description">
+                        <p><strong>O que é:</strong></p>
+                        <p>Monitora a variabilidade multivariada através do determinante da matriz de covariância (|S|).</p>
+                        
+                        <div class="formula-display">
+                            <p><strong>Estatística:</strong></p>
+                            <p class="math-formula">|S| = determinante da matriz S</p>
+                            <p class="formula-explain">Análogo multivariado da carta R ou S</p>
+                        </div>
+
+                        <div class="when-use">
+                            <h4>🎯 Quando usar:</h4>
+                            <ul>
+                                <li>Monitorar dispersão/variabilidade</li>
+                                <li>Complementa T² (que monitora média)</li>
+                                <li>Detectar mudanças na estrutura de correlação</li>
+                            </ul>
+                        </div>
+
+                        <div class="advantages">
+                            <h4>✅ Vantagens:</h4>
+                            <ul>
+                                <li>Detecta mudanças na variabilidade</li>
+                                <li>Identifica quebra de correlações</li>
+                                <li>Complementar à T²</li>
+                            </ul>
+                        </div>
+
+                        <div class="lab-example">
+                            <h4>🔬 Exemplo Laboratorial:</h4>
+                            <p>Monitorar consistência de reagentes (lote a lote) através de múltiplos testes de pureza e propriedades físico-químicas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Exemplo Prático - Fase I -->
+        <section class="slide" id="slide4">
+            <h2>Exemplo Prático: Implementação da Carta T²</h2>
+            <h3 class="phase-title">Fase I: Estabelecendo o Controle</h3>
+            <div class="content-grid">
+                <div class="text-content">
+                    <div class="scenario-box">
+                        <h3>🧪 Cenário:</h3>
+                        <p><strong>Análise de Espectrometria de Emissão Atômica (ICP-OES)</strong></p>
+                        <p>Monitorar concentrações simultâneas de Ca, Mg, K, Na em amostras de água.</p>
+                    </div>
+
+                    <div class="phase-steps">
+                        <h4>📋 Etapas da Fase I:</h4>
+                        <ol>
+                            <li>
+                                <strong>Coleta de dados históricos:</strong>
+                                <p>30 amostras em condições sob controle (padrões certificados analisados)</p>
+                            </li>
+                            <li>
+                                <strong>Cálculo de estatísticas:</strong>
+                                <ul>
+                                    <li>Vetor de médias: <span class="math-inline">μ̄ = [Cā, Mḡ, K̄, Nā]</span></li>
+                                    <li>Matriz de covariância: <span class="math-inline">S</span></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <strong>Cálculo do T² para cada amostra:</strong>
+                                <p>T²_i = (X_i - X̄)' S⁻¹ (X_i - X̄)</p>
+                            </li>
+                            <li>
+                                <strong>Determinação do limite de controle:</strong>
+                                <p class="math-inline">UCL = [(m-1)(n-1)p / (m*n - m - p + 1)] × F_{α,p,mn-m-p+1}</p>
+                                <p class="small-explain">m = amostras, n = obs/amostra, p = variáveis</p>
+                            </li>
+                            <li>
+                                <strong>Verificação:</strong>
+                                <p>Remover pontos fora de controle e recalcular até estabilizar</p>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="data-example">
+                        <h4>📊 Dados do Exemplo (mg/L):</h4>
+                        <table class="mini-table">
+                            <thead>
+                                <tr>
+                                    <th>Amostra</th>
+                                    <th>Ca</th>
+                                    <th>Mg</th>
+                                    <th>K</th>
+                                    <th>Na</th>
+                                    <th>T²</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>45.2</td><td>12.3</td><td>2.1</td><td>8.5</td><td>3.2</td></tr>
+                                <tr><td>2</td><td>44.8</td><td>12.5</td><td>2.0</td><td>8.7</td><td>2.8</td></tr>
+                                <tr><td>3</td><td>45.5</td><td>12.1</td><td>2.2</td><td>8.4</td><td>4.1</td></tr>
+                                <tr class="highlight-row"><td>15</td><td>48.2</td><td>13.8</td><td>2.8</td><td>9.5</td><td>15.3</td></tr>
+                                <tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="table-note">⚠️ Amostra 15 está fora de controle (T² > UCL = 12.8)</p>
+                    </div>
+                </div>
+                <div class="visual-content">
+                    <canvas id="phase1Chart"></canvas>
+                    <p class="caption">Carta T² - Fase I: UCL = 12.8</p>
+                    <div class="interpretation-box">
+                        <h4>🔍 Interpretação:</h4>
+                        <ul>
+                            <li>✅ 29 amostras dentro de controle</li>
+                            <li>⚠️ 1 amostra fora (amostra 15)</li>
+                            <li>🔬 <strong>Ação:</strong> Investigar causa (contaminação? erro de diluição?) e remover da base de cálculo</li>
+                            <li>🔄 Recalcular estatísticas sem a amostra 15</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Exemplo Prático - Fase II -->
+        <section class="slide" id="slide5">
+            <h2>Exemplo Prático: Carta T² - Continuação</h2>
+            <h3 class="phase-title">Fase II: Monitoramento do Processo</h3>
+            <div class="content-grid">
+                <div class="text-content">
+                    <div class="phase-description">
+                        <p class="intro-text">Após estabelecer o controle na Fase I, usamos os parâmetros calculados (μ̄ e S) para monitorar <strong>novas amostras</strong> em tempo real.</p>
+                    </div>
+
+                    <div class="phase2-steps">
+                        <h4>📋 Procedimento na Fase II:</h4>
+                        <ol>
+                            <li>
+                                <strong>Análise de nova amostra:</strong>
+                                <p>Medir Ca, Mg, K, Na → vetor X_novo</p>
+                            </li>
+                            <li>
+                                <strong>Cálculo do T²:</strong>
+                                <p>T²_novo = (X_novo - μ̄)' S⁻¹ (X_novo - μ̄)</p>
+                            </li>
+                            <li>
+                                <strong>Comparação com UCL:</strong>
+                                <p class="math-inline">UCL = [p(m+1)(n-1) / (mn - m - p + 1)] × F_{α,p,mn-m-p+1}</p>
+                            </li>
+                            <li>
+                                <strong>Decisão:</strong>
+                                <ul>
+                                    <li>Se T² ≤ UCL → Processo sob controle ✅</li>
+                                    <li>Se T² > UCL → Alarme! Investigar 🚨</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="alert-scenario">
+                        <h4>🚨 Cenário de Alarme:</h4>
+                        <p><strong>Amostra 45:</strong> T² = 18.7 (> UCL = 13.5)</p>
+                        
+                        <div class="investigation-steps">
+                            <h5>🔍 Passos de Investigação:</h5>
+                            <ol>
+                                <li><strong>Decomposição do T²:</strong> Identificar quais variáveis contribuíram
+                                    <ul>
+                                        <li>Ca: contribuição = 45%</li>
+                                        <li>Mg: contribuição = 30%</li>
+                                        <li>K: contribuição = 15%</li>
+                                        <li>Na: contribuição = 10%</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Verificação física:</strong> Analisar novamente a amostra</li>
+                                <li><strong>Causas potenciais:</strong>
+                                    <ul>
+                                        <li>Contaminação da amostra</li>
+                                        <li>Erro de diluição</li>
+                                        <li>Interferência espectral</li>
+                                        <li>Mudança real na fonte</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="action-box">
+                        <h4>⚙️ Ações Corretivas:</h4>
+                        <ul>
+                            <li>🔄 Reanálise da amostra</li>
+                            <li>🧪 Verificação de padrões/brancos</li>
+                            <li>🔧 Calibração do equipamento</li>
+                            <li>📋 Documentação da investigação</li>
+                            <li>✅ Liberação somente após confirmação</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="visual-content">
+                    <canvas id="phase2Chart"></canvas>
+                    <p class="caption">Carta T² - Fase II: Monitoramento de 50 amostras</p>
+                    
+                    <div class="statistics-summary">
+                        <h4>📊 Estatísticas do Monitoramento:</h4>
+                        <div class="stat-grid">
+                            <div class="stat-box">
+                                <div class="stat-number">50</div>
+                                <div class="stat-label">Amostras</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number">3</div>
+                                <div class="stat-label">Alarmes</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number">94%</div>
+                                <div class="stat-label">Taxa de Conformidade</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number">2</div>
+                                <div class="stat-label">Falsos Positivos</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Diagnóstico de Alarmes -->
+        <section class="slide" id="slide6">
+            <h2>Diagnóstico: Identificando Variáveis Responsáveis</h2>
+            <div class="diagnostic-content">
+                <p class="intro-text">Quando T² > UCL, precisamos <strong>identificar quais variáveis</strong> causaram o alarme para ação direcionada.</p>
+
+                <div class="diagnostic-methods">
+                    <div class="method-card">
+                        <h3>1️⃣ Decomposição do T²</h3>
+                        <div class="method-explanation">
+                            <p><strong>Ideia:</strong> Decompor T² em contribuições individuais de cada variável.</p>
+                            
+                            <div class="formula-box-small">
+                                <p class="math-formula">T² = Σ d_i²</p>
+                                <p>onde d_i = contribuição da variável i</p>
+                            </div>
+
+                            <div class="example-decomposition">
+                                <h4>Exemplo - Amostra 45:</h4>
+                                <canvas id="decompositionChart" style="max-height: 250px;"></canvas>
+                                <p class="analysis"><strong>Análise:</strong> Ca e Mg são os principais responsáveis → Investigar contaminação por esses elementos</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="method-card">
+                        <h3>2️⃣ Gráficos de Contribuição</h3>
+                        <div class="method-explanation">
+                            <p><strong>Ideia:</strong> Visualizar graficamente a contribuição de cada variável para o alarme.</p>
+                            
+                            <div class="contribution-visual">
+                                <canvas id="contributionChart" style="max-height: 300px;"></canvas>
+                            </div>
+
+                            <div class="interpretation">
+                                <h4>🔍 Como interpretar:</h4>
+                                <ul>
+                                    <li>Barras acima da linha vermelha → Variáveis problemáticas</li>
+                                    <li>Altura da barra → Magnitude do desvio</li>
+                                    <li>Foco em 1-2 variáveis principais</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="method-card">
+                        <h3>3️⃣ Decomposição Stepwise</h3>
+                        <div class="method-explanation">
+                            <p><strong>Ideia:</strong> Adicionar variáveis uma por vez e ver como T² cresce.</p>
+                            
+                            <div class="stepwise-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Passo</th>
+                                            <th>Variável Adicionada</th>
+                                            <th>T² Parcial</th>
+                                            <th>Incremento</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>Ca</td><td>8.4</td><td>8.4 (45%)</td></tr>
+                                        <tr><td>2</td><td>+ Mg</td><td>14.0</td><td>5.6 (30%)</td></tr>
+                                        <tr><td>3</td><td>+ K</td><td>16.8</td><td>2.8 (15%)</td></tr>
+                                        <tr><td>4</td><td>+ Na</td><td>18.7</td><td>1.9 (10%)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <p class="conclusion"><strong>Conclusão:</strong> Ca e Mg juntos respondem por 75% do alarme</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practical-workflow">
+                    <h3>🔄 Fluxo de Trabalho Prático:</h3>
+                    <div class="workflow-steps">
+                        <div class="workflow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <strong>Alarme</strong>
+                                <p>T² > UCL detectado</p>
+                            </div>
+                        </div>
+                        <div class="workflow-arrow">→</div>
+                        <div class="workflow-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <strong>Diagnóstico</strong>
+                                <p>Identificar variáveis responsáveis</p>
+                            </div>
+                        </div>
+                        <div class="workflow-arrow">→</div>
+                        <div class="workflow-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <strong>Investigação</strong>
+                                <p>Buscar causa raiz</p>
+                            </div>
+                        </div>
+                        <div class="workflow-arrow">→</div>
+                        <div class="workflow-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <strong>Ação</strong>
+                                <p>Correção e prevenção</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Comparação MEWMA vs T² -->
+        <section class="slide" id="slide7">
+            <h2>Comparação: T² vs. MEWMA</h2>
+            <div class="content-grid">
+                <div class="text-content">
+                    <div class="comparison-intro">
+                        <p class="intro-text">Ambas as cartas detectam desvios multivariados, mas com <strong>sensibilidades diferentes</strong>.</p>
+                    </div>
+
+                    <div class="scenario-comparison">
+                        <h3>🧪 Cenário de Teste:</h3>
+                        <p><strong>Simulação:</strong> Mudança gradual em 2 variáveis (Ca e Mg) a partir da amostra 20</p>
+                        <ul>
+                            <li>Ca: aumenta 0.5% por amostra</li>
+                            <li>Mg: aumenta 0.3% por amostra</li>
+                        </ul>
+                    </div>
+
+                    <div class="results-table-container">
+                        <h4>📊 Resultados da Comparação:</h4>
+                        <table class="comparison-results">
+                            <thead>
+                                <tr>
+                                    <th>Métrica</th>
+                                    <th>T² Hotelling</th>
+                                    <th>MEWMA (λ=0.2)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Amostra do 1º alarme</strong></td>
+                                    <td>28</td>
+                                    <td class="winner">23 ✅</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ARL (Run Length médio)</strong></td>
+                                    <td>8 amostras</td>
+                                    <td class="winner">3 am
